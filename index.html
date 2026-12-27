@@ -366,8 +366,8 @@ a{color:inherit;text-decoration:none}
     <h2 class="eyebrow"><span>עומדים לקבל מפתח?</span></h2>
     <div class="links">
 
-      <a class="link rv" href="https://shatskyeylon1.github.io/set/?src=link-in-bio" target="_blank" rel="noopener">
-        <span class="patch">חדש</span>
+      <a class="link link-hot rv" data-lead="SET" href="https://shatskyeylon1.github.io/set/?src=link-in-bio" target="_blank" rel="noopener">
+        <span class="patch">מחיר השקה</span>
         <span class="thumb"><svg aria-hidden="true"><use href="#ic-sofa"/></svg></span>
         <span class="body">
           <span class="t"><span class="en">SET</span> · עיצוב פנים בלי שיפוץ</span>
@@ -394,8 +394,7 @@ a{color:inherit;text-decoration:none}
     <h2 class="eyebrow"><span>קניתם דירה מקבלן?</span></h2>
     <div class="links">
 
-      <a class="link link-hot rv" href="https://shatskyeylon1.github.io/core/" target="_blank" rel="noopener">
-        <span class="patch">מחיר השקה</span>
+      <a class="link rv" data-lead="CORE" href="https://shatskyeylon1.github.io/core/" target="_blank" rel="noopener">
         <span class="thumb"><svg aria-hidden="true"><use href="#ic-square"/></svg></span>
         <span class="body">
           <span class="t"><span class="en">CORE</span> · מסלול לשינויי דיירים</span>
@@ -556,7 +555,7 @@ a{color:inherit;text-decoration:none}
   [].forEach.call(document.querySelectorAll('a.link, .socials a'), function(a){
     a.addEventListener('click', function(){
       if (!window.fbq) return;
-      if (a.classList.contains('link-hot')) fbq('track', 'Lead', { content_name: 'CORE' });
+      if (a.dataset.lead) fbq('track', 'Lead', { content_name: a.dataset.lead });
       else if (a.classList.contains('js-wa') || a.classList.contains('js-wa-soon') || a.classList.contains('js-wa-guide') || a.classList.contains('js-mail')) fbq('track', 'Contact');
     });
   });
